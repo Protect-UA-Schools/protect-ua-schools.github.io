@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upper Arlington levy calculator — by address</title>
+<meta name="description" content="Enter your address to see your home value from the Franklin County Auditor, your current total property tax, how much already goes to UA Schools, and what the proposed levy would add in dollars and percent.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Upper Arlington levy calculator — by address">
+<meta property="og:description" content="See what the proposed UA Schools levy would cost your house: Auditor home value, current total tax, the UA Schools share, and the increase in dollars and percent.">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--ink:#141310;--gold:#b8860b;--gold-soft:#f3e5c3;--paper:#faf8f2;--muted:#6b675c;--line:#e3ddcf}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;margin:0;background:var(--paper);color:var(--ink)}
+.topnav{background:var(--ink);font-family:system-ui,-apple-system,sans-serif}
+.topnav-inner{max-width:560px;margin:auto;padding:0 20px;display:flex;gap:2px}
+.topnav a{color:#e8e2d2;text-decoration:none;font-size:14px;font-weight:650;padding:13px 12px 10px;border-bottom:3px solid transparent}
+.topnav a:first-child{padding-left:0}
+.topnav a:hover{color:#fff}
+.topnav a.active{color:var(--gold-soft);border-bottom-color:var(--gold)}
+main{max-width:560px;margin:auto;padding:36px 20px 48px}
+.kicker{font-family:system-ui,-apple-system,sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+h1{font-size:34px;line-height:1.12;margin:0 0 10px;font-weight:700}
+.sub{font-family:system-ui,-apple-system,sans-serif;color:var(--muted);line-height:1.55;font-size:15px;margin:0 0 24px}
+.card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:4px;padding:24px 22px;box-shadow:0 2px 14px rgba(20,19,16,.06)}
+label{font-family:system-ui,-apple-system,sans-serif;font-weight:650;font-size:14px;display:block;margin-bottom:8px}
+input{width:100%;font-family:system-ui,-apple-system,sans-serif;font-size:18px;padding:13px 14px;border:1px solid #c9c2b2;border-radius:4px;background:var(--paper);color:var(--ink)}
+input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+button{font-family:system-ui,-apple-system,sans-serif;font-size:16px;font-weight:700;padding:13px 22px;border:0;border-radius:4px;background:var(--ink);color:#fff;cursor:pointer;margin-top:12px;width:100%}
+button:hover{background:#2c2a24}
+button:disabled{opacity:.5;cursor:default}
+.status{font-family:system-ui,-apple-system,sans-serif;color:var(--muted);font-size:13.5px;line-height:1.5;margin:12px 0 0}
+.err{color:#8a1c1c;font-weight:600}
+.pick{display:block;width:100%;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--line);font-weight:550;font-size:14.5px;padding:11px 14px;margin-top:8px}
+.pick:hover{background:var(--gold-soft)}
+.results{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.addr{font-size:19px;font-weight:700;margin:0 0 16px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-top:1px solid #efe9da;font-family:system-ui,-apple-system,sans-serif}
+.row:first-of-type{border-top:0}
+.row span{color:#3d3a33;font-size:15px;line-height:1.4}
+.row strong{white-space:nowrap;font-size:19px;text-align:right}
+.row strong small{display:block;font-size:13px;font-weight:550;color:var(--muted)}
+.tax-head{font-size:22px;line-height:1.2;margin:22px 0 2px}
+.split{padding:13px 0 4px;border-top:1px solid #efe9da;font-family:system-ui,-apple-system,sans-serif}
+.split.after{margin-top:16px}
+.bar-note{font-size:13.5px;color:var(--muted);line-height:1.45;margin:10px 0 0}
+.split-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.split-head span{color:#3d3a33;font-size:15px;font-weight:650}
+.split-head strong{white-space:nowrap;font-size:21px;text-align:right}
+.split-head strong small{display:block;font-size:13px;font-weight:550;color:var(--muted)}
+.bar{display:flex;height:18px;border-radius:3px;overflow:hidden;margin:12px 0 10px;background:#ddd6c8}
+.bar .seg-school{background:var(--ink)}
+.bar .seg-other{background:var(--gold)}
+.legend{display:flex;justify-content:space-between;gap:14px;font-size:13.5px;color:#3d3a33;line-height:1.45}
+.legend .item{display:flex;gap:7px;align-items:flex-start}
+.legend .sw{flex:0 0 auto;width:11px;height:11px;border-radius:2px;margin-top:3px}
+.legend .sw-school{background:var(--ink)}
+.legend .sw-other{background:var(--gold)}
+.legend strong{white-space:nowrap}
+.legend .right{text-align:right;justify-content:flex-end}
+.increase{margin-top:18px;background:var(--ink);color:#fff;border-radius:4px;padding:20px;text-align:center}
+.increase .lbl{font-family:system-ui,-apple-system,sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 6px}
+.increase .big{font-size:44px;font-weight:700;line-height:1.05}
+.increase .pct{font-family:system-ui,-apple-system,sans-serif;font-size:16px;color:#e8e2d2;margin-top:6px}
+.value-edit{margin-top:22px}
+.value-edit input{font-size:17px}
+.foot{font-family:system-ui,-apple-system,sans-serif;color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:20px}
+.hidden{display:none}
+</style></head><body>
+<nav class="topnav" aria-label="Site"><div class="topnav-inner"><a href="index.html">Home</a><a href="calculator.html" class="active" aria-current="page">Calculator</a><a href="jones.html">Jones</a></div></nav>
+<main>
+<p class="kicker">Upper Arlington Schools</p>
+<h1>What would the May ask cost your house?</h1>
+<p class="sub">Enter your address. Your home value comes from the Franklin County Auditor; the proposed increase comes from the school board's December 16 figures.</p>
+
+<div class="card">
+<label for="addr">Street address</label>
+<input id="addr" type="text" placeholder="e.g. 3600 Tremont Rd" autocomplete="street-address">
+<button id="go">Look up my house</button>
+<p class="status" id="status">Your address is sent to the Franklin County Auditor to find the parcel. Nothing is stored on this page.</p>
+<div id="matches"></div>
+
+<div class="results" id="results">
+<p class="addr hidden" id="parcelAddr"></p>
+<div class="row"><span>Auditor appraised value</span><strong id="appraised">—</strong></div>
+<h2 class="tax-head">What you already pay in taxes</h2>
+<div class="split">
+<div class="split-head"><span>Now — total UA property tax, est.</span><strong id="curTotal">—</strong></div>
+<div class="bar" role="img" aria-label="Current total property tax, scaled against the after-levy total: UA Schools versus everything else">
+<div class="seg-school" id="barSchool" style="width:62.4%"></div>
+<div class="seg-other" id="barOther" style="width:27.6%"></div>
+</div>
+<div class="legend">
+<div class="item"><span class="sw sw-school"></span><span>UA Schools<br><strong id="curSchool">—</strong></span></div>
+<div class="item right"><span>Everything else<br>(city, county, library…)<br><strong id="curOther">—</strong></span><span class="sw sw-other"></span></div>
+</div>
+</div>
+<div class="split after">
+<div class="split-head"><span>After the proposed levy</span><strong id="afterTotal">—</strong></div>
+<div class="bar" role="img" aria-label="Total property tax after the proposed levy: the UA Schools portion grows by the increase, everything else is unchanged">
+<div class="seg-school" id="barAfterSchool" style="width:72.4%"></div>
+<div class="seg-other" id="barAfterOther" style="width:27.6%"></div>
+</div>
+<div class="legend">
+<div class="item"><span class="sw sw-school"></span><span>UA Schools<br><strong id="afterSchool">—</strong></span></div>
+<div class="item right"><span>Everything else<br>(city, county, library…)<br><strong id="afterOther">—</strong></span><span class="sw sw-other"></span></div>
+</div>
+<p class="bar-note" id="afterNote"></p>
+</div>
+<div class="increase">
+<p class="lbl">Proposed increase</p>
+<div class="big" id="incDollars">—</div>
+<div class="pct" id="incPct">per year</div>
+</div>
+<div class="value-edit">
+<label for="value">Home value used</label>
+<input id="value" type="number" min="0" step="10000" value="500000" inputmode="numeric">
+</div>
+</div>
+</div>
+
+<p class="foot">Estimate only. Current tax: assessed value (35% of appraised) × tax-year-2025 effective rates for Upper Arlington — 63.556 mills total, 44.06 mills to UA Schools — before homestead and other credits, so your actual bill is likely somewhat lower. Proposed increase: $525 rebuild bond + $700 operating levy per $500,000 home, from the district's December 16, 2026 slides, scaled to your value. Final ballot language is expected January 4.</p>
+</main><script>
+const SERVICE='https://gis.franklincountyohio.gov/hosting/rest/services/ParcelFeatures/Parcel_Features/MapServer/0/query';
+const FIELDS='PARCELID,SITEADDRESS,ZIPCD,SCHLDSCRP,TOTVALUEBASE,TOTCNTTXOD';
+const TOTAL_MILLS=63.556084, SCHOOL_MILLS=44.06;
+const fmt0=n=>'$'+Math.round(n).toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+// If the Auditor ever publishes the parcel's actual tax, scale from it; otherwise estimate from millage.
+let baseValue=null, baseTax=null, districtOk=true;
+
+function update(){
+  const v=Math.max(0,Number($('value').value)||0);
+  if(!districtOk){
+    $('appraised').textContent=v?fmt0(v):'—';
+    $('curTotal').textContent='—';
+    $('curSchool').textContent='—';
+    $('curOther').textContent='—';
+    $('barSchool').style.width='0%';
+    $('barOther').style.width='0%';
+    $('afterTotal').textContent='—';
+    $('afterSchool').textContent='—';
+    $('afterOther').textContent='—';
+    $('barAfterSchool').style.width='0%';
+    $('barAfterOther').style.width='0%';
+    $('afterNote').textContent='';
+    $('incDollars').textContent='—';
+    $('incPct').textContent='This parcel is not in Upper Arlington Schools, so this levy would not apply.';
+    return;
+  }
+  const assessed=v*0.35;
+  const curTotal=(baseTax!==null&&baseValue>0)?baseTax*(v/baseValue):assessed*TOTAL_MILLS/1000;
+  const curSchool=assessed*SCHOOL_MILLS/1000;
+  const curOther=Math.max(0,curTotal-curSchool);
+  const schoolPct=curTotal>0?curSchool/curTotal*100:0;
+  const otherPct=curTotal>0?100-schoolPct:0;
+  const increase=1225*(v/500000);
+  const afterTotal=curTotal+increase;
+  const afterSchool=curSchool+increase;
+  const pctOfAfter=n=>afterTotal>0?n/afterTotal*100:0;
+  $('appraised').textContent=v?fmt0(v):'—';
+  $('curTotal').innerHTML=v?fmt0(curTotal)+' <small>per year</small>':'—';
+  $('curSchool').textContent=v?fmt0(curSchool)+' ('+Math.round(schoolPct)+'%)':'—';
+  $('curOther').textContent=v?fmt0(curOther)+' ('+Math.round(otherPct)+'%)':'—';
+  // Both bars share one scale (the after-levy total), so the growth is visible.
+  $('barSchool').style.width=(v?pctOfAfter(curSchool):0)+'%';
+  $('barOther').style.width=(v?pctOfAfter(curOther):0)+'%';
+  $('afterTotal').innerHTML=v?fmt0(afterTotal)+' <small>per year</small>':'—';
+  $('afterSchool').textContent=v?fmt0(afterSchool)+' ('+Math.round(pctOfAfter(afterSchool))+'%)':'—';
+  $('afterOther').textContent=v?fmt0(curOther)+' ('+Math.round(pctOfAfter(curOther))+'%)':'—';
+  $('barAfterSchool').style.width=(v?pctOfAfter(afterSchool):0)+'%';
+  $('barAfterOther').style.width=(v?pctOfAfter(curOther):0)+'%';
+  $('afterNote').textContent=v?('UA Schools grows by +'+fmt0(increase)+'; everything else stays at '+fmt0(curOther)+'.'):'';
+  $('incDollars').textContent=v?'+'+fmt0(increase):'—';
+  $('incPct').textContent=v?('per year · +'+(curTotal>0?(increase/curTotal*100).toFixed(1):'0')+'% on your current total tax'):'per year';
+}
+$('value').addEventListener('input',()=>{districtOk=true;update();});
+
+function normalize(raw){
+  let s=raw.toUpperCase().replace(/[.,#]/g,' ').replace(/\s+/g,' ').trim();
+  s=s.replace(/\b(COLUMBUS|UPPER ARLINGTON|OHIO|OH)\b/g,' ').replace(/\b43\d{3}\b/g,' ').replace(/\s+/g,' ').trim();
+  const suf={BOULEVARD:'BL',ROAD:'RD',STREET:'ST',AVENUE:'AV',DRIVE:'DR',LANE:'LN',COURT:'CT',PLACE:'PL',CIRCLE:'CI',TRAIL:'TR',PARKWAY:'PK',TERRACE:'TE'};
+  return s.split(' ').map(w=>suf[w]||w).join(' ');
+}
+
+async function search(){
+  const raw=$('addr').value.trim();
+  const status=$('status'), matches=$('matches');
+  matches.innerHTML='';
+  if(!raw){status.textContent='Type a street address first.';return;}
+  const norm=normalize(raw);
+  const parts=norm.split(' ');
+  const house=/^\d+$/.test(parts[0])?parts[0]:null;
+  const street=house?parts.slice(1).join(' '):norm;
+  if(!street){status.textContent='Include the street name, e.g. 3600 Tremont Rd.';return;}
+  const esc=s=>s.replace(/'/g,"''");
+  const like=(house?house+' ':'')+street.split(' ')[0];
+  const where="UPPER(SITEADDRESS) LIKE '"+esc(like)+"%'";
+  const url=SERVICE+'?'+new URLSearchParams({where,outFields:FIELDS,returnGeometry:'false',f:'json',resultRecordCount:'50',orderByFields:'SITEADDRESS'});
+  $('go').disabled=true; status.textContent='Searching Auditor records…';
+  try{
+    const r=await fetch(url);
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    if(d.error) throw new Error(d.error.message||'query error');
+    let feats=(d.features||[]).map(f=>f.attributes);
+    const exact=feats.filter(a=>normalize(a.SITEADDRESS||'')===norm);
+    if(exact.length) feats=exact;
+    if(!feats.length){
+      status.innerHTML='<span class="err">No parcel found for that address.</span> Check the spelling, or type your home value below.';
+      return;
+    }
+    if(feats.length===1){ status.textContent=show(feats[0]); }
+    else{
+      status.textContent=feats.length+' matches — pick yours:';
+      feats.slice(0,12).forEach(a=>{
+        const b=document.createElement('button'); b.className='pick';
+        b.textContent=(a.SITEADDRESS||'')+' '+(a.ZIPCD||'')+' — appraised '+fmt0(a.TOTVALUEBASE||0);
+        b.onclick=()=>{matches.innerHTML='';status.textContent=show(a);};
+        matches.appendChild(b);
+      });
+    }
+  }catch(e){
+    status.innerHTML='<span class="err">Lookup failed ('+e.message+').</span> Type your home value below instead.';
+  }finally{ $('go').disabled=false; }
+}
+
+function show(a){
+  const appraised=Number(a.TOTVALUEBASE)||0;
+  $('parcelAddr').textContent=(a.SITEADDRESS||'')+(a.ZIPCD?' '+a.ZIPCD:'');
+  $('parcelAddr').classList.remove('hidden');
+  baseValue=appraised>0?appraised:null;
+  baseTax=a.TOTCNTTXOD?Number(a.TOTCNTTXOD):null;
+  districtOk=!a.SCHLDSCRP||/UPPER ARLINGTON/i.test(a.SCHLDSCRP);
+  if(appraised>0) $('value').value=Math.round(appraised);
+  update();
+  return districtOk?'Found it.':'Found it — but this parcel is in '+(a.SCHLDSCRP||'another school district')+', not Upper Arlington Schools.';
+}
+$('go').addEventListener('click',search);
+$('addr').addEventListener('keydown',e=>{if(e.key==='Enter')search();});
+update();
+</script></body></html>
